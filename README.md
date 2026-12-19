@@ -8,6 +8,8 @@
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-black)
 ![Tests](https://img.shields.io/badge/domain%20tests-31%20passing-brightgreen)
 
+![A short tour of the live demo: one-click role sign-in, the order list, an order's operations timeline, inventory with available-to-promise stock, and production orders](assets/hero.gif)
+
 > **About this repository.** OpsCommerce is a private, full-stack project. This public repository is a **curated showcase**: it contains the operational core of the domain layer — every entity that carries a lifecycle or an invariant (orders, payments, inventory, fulfillment, production, returns, audit log). It compiles, and its tests run in CI on every push (see the badge). Alongside it: the architecture and data-model documentation and commented highlights from the service layer. The full application (API, frontend, infrastructure) is private. See [LICENSE](LICENSE).
 
 ---
@@ -117,7 +119,7 @@ That is all — the domain has no infrastructure dependencies.
 
 ## Screenshots
 
-All screenshots are taken from the live demo, against seeded data that spans several months of operations. The customer-facing surface is fully bilingual (EN/TR language switcher); the internal operations screens are English.
+All images are taken from the live demo. The tour at the top shows the current interface: the customer-facing surface is fully bilingual (EN/TR language switcher) and the operations panel is in English. The stills below were captured earlier, while the operations panel was still in Turkish.
 
 | | |
 |---|---|
