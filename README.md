@@ -5,7 +5,7 @@
 [![Live demo](https://img.shields.io/badge/live%20demo-opscommerce--demo-2563eb)](https://opscommerce-demo.rapidconfigs.com)
 ![CI](https://github.com/mFurkanHiz/opscommerce-showcase/actions/workflows/ci.yml/badge.svg)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
-![Next.js 15](https://img.shields.io/badge/Next.js-15-black)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-black)
 ![Tests](https://img.shields.io/badge/domain%20tests-31%20passing-brightgreen)
 
 > **About this repository.** OpsCommerce is a private, full-stack project. This public repository is a **curated showcase**: it contains the operational core of the domain layer — every entity that carries a lifecycle or an invariant (orders, payments, inventory, fulfillment, production, returns, audit log). It compiles, and its tests run in CI on every push (see the badge). Alongside it: the architecture and data-model documentation and commented highlights from the service layer. The full application (API, frontend, infrastructure) is private. See [LICENSE](LICENSE).
@@ -52,7 +52,7 @@ Order    · StatusChanged    · Processing → Shipped
 
 ```mermaid
 flowchart LR
-    subgraph Frontend["Next.js 15 (React 19)"]
+    subgraph Frontend["Next.js 16 (React 19)"]
         SF[Storefront + customer account]
         OPS[Role-based operations panel]
     end
@@ -112,7 +112,7 @@ That is all — the domain has no infrastructure dependencies.
 ## Tech stack
 
 **Backend:** ASP.NET Core (.NET 10), EF Core, SQL Server, ASP.NET Identity + JWT, layered architecture
-**Frontend:** Next.js 15, React 19, Tailwind CSS
+**Frontend:** Next.js 16, React 19, Tailwind CSS
 **Infra:** Docker Compose (non-root, read-only app containers on segmented networks), GitHub Actions CI/CD, nginx reverse proxy, Cloudflare
 
 ## Screenshots
