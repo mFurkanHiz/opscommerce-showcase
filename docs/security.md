@@ -44,7 +44,20 @@ Race conditions can be abused, so the two money/stock-critical races are closed 
 - **PCI scope**: no card data is stored — saved payment methods keep a label, brand and last-4 only.
 - **Auditability**: the activity trail (see [operations](operations.md)) records every consequential action with its actor, atomically with the action itself.
 
+## Runtime and container hardening
+
+The application layers above assume the process they run in is trustworthy. The deployment does not take that for granted:
+
+- **Patched runtime.** The frontend runs Next.js 16.3.8 with React 19.2.8, which include the fix for the React Server Components remote-code-execution flaw (CVE-2025-55182). Every deploy builds with `--pull`, so security fixes in the Node, .NET and OS base images arrive without a manual step.
+- **No root inside containers.** The frontend runs as a dedicated unprivileged user; the API runs as the non-root user that ships with the .NET runtime image.
+- **Read-only filesystems.** In the frontend and API containers the root filesystem is mounted read-only; only `/tmp` and the Next.js cache are writable, in memory. Code that gets executed inside a container cannot install tools or leave files behind.
+- **Nothing to escalate to.** Both application containers drop all Linux capabilities, set `no-new-privileges` and cap the number of processes.
+- **Segmented networks.** The frontend and API share one network; the API and SQL Server share another that is marked internal (no route to the internet). The frontend cannot reach the database at all, and the database has no host port. Containers listen on `127.0.0.1` only — nginx is the single public entry point.
+- **Pinned database version.** SQL Server runs on a fixed cumulative-update tag instead of `latest`, so upgrades are deliberate and reviewable.
+- **Fail-fast secrets.** The stack refuses to start when a required secret is missing, instead of falling back to an empty value. `.env` files are excluded from Docker build contexts, so a secret can never end up inside an image.
+- **Less fingerprinting.** The `X-Powered-By` header is switched off.
+
 ## Honest notes
 
-- The demo environment intentionally uses simple, published demo credentials — it exists to be explored. Production onboarding would replace seeded users entirely.
+- The demo signs visitors in with one click to shared role accounts — it exists to be explored. Those accounts are read-only, and production onboarding would replace seeded users entirely.
 - Payments are simulated; integrating a real PSP adds its own hardening steps (webhook signature verification, idempotency keys), which the current pending→claim→effects flow is already shaped for.

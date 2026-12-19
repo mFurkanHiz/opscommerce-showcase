@@ -10,12 +10,13 @@ flowchart LR
     B --> T[dotnet test — red = STOP]
     T --> F[next build]
     F --> R[rsync to VPS<br/>secrets excluded]
-    R --> D[docker compose build + up]
+    R --> D[docker compose build --pull + up]
     D --> M[EF migrations run at startup]
 ```
 
 - **Tests gate the deploy.** The deploy job depends on the build+test job; a failing test means no artifact reaches the server.
 - **Secrets never travel with code.** Environment files are excluded from sync and live only on the server and in CI secrets; the repo carries placeholders.
+- **Fresh base images.** Images are built with `--pull` on every deploy, so patched Node, .NET and OS layers are picked up automatically.
 - **Migrations at startup.** Containerized environments apply EF migrations on boot, so a deploy is one atomic unit: code + schema. All migrations in the project's history are additive, which keeps this safe.
 - **Branch flow.** Development happens on a dev branch; merging to the staging branch triggers the staging deploy; production deploys only from an explicitly promoted branch.
 
@@ -25,9 +26,9 @@ flowchart LR
 |---|---|
 | Local | development against a local SQL Server |
 | Staging (VPS, Docker) | every merged change lands here first and is verified live |
-| Demo | public demo with seeded roles and periodic data reset |
+| Demo | public demo with seeded roles and a nightly reset of the application database |
 
-The staging stack is Docker Compose behind an nginx reverse proxy (TLS, routing) with Cloudflare in front. SQL Server runs as a container that is **not** exposed to the internet — only the application network reaches it.
+The staging stack is Docker Compose behind an nginx reverse proxy (TLS, routing) with Cloudflare in front. SQL Server runs as a container that is **not** exposed to the internet — only the API reaches it, over an internal network the frontend is not part of. The frontend and API containers run as non-root users with read-only filesystems and no Linux capabilities; see [security](security.md#runtime-and-container-hardening).
 
 ## This repository's CI
 

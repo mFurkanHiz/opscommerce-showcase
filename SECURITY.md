@@ -24,7 +24,7 @@ The demo build enables a restriction layer that the private deployments do not n
 | Administrative writes | Companies, licences, currencies and site settings reject writes |
 | Write quota | Per-IP hourly cap on state-changing requests, on top of the normal auth and checkout rate limits |
 | Uploads | The platform has no file or image upload endpoint at all — there is no storage abuse vector |
-| Reset | The database is dropped, migrated and re-seeded every night |
+| Reset | Every night the application database is dropped, migrated and re-seeded; the database server itself keeps running |
 
 ## Security practices in the codebase
 
@@ -36,5 +36,6 @@ These are implemented in the full platform and documented here for review:
 - **Concurrency safety** — stock reservation and payment settlement are single atomic conditional updates, so a race cannot oversell stock or double-settle a payment.
 - **Audit trail** — every state change is written to an activity log inside the same transaction as the change itself, so the log cannot drift from reality.
 - **Rate limiting** — fixed-window limits on the authentication endpoints and on the anonymous checkout and payment endpoints.
+- **Container hardening** — the frontend and API run as non-root users with read-only filesystems and all capabilities dropped; the database sits on an internal network that the frontend cannot reach.
 
 Details and code excerpts: [`docs/security.md`](docs/security.md) and [`code-highlights/`](code-highlights/).

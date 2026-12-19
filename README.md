@@ -8,7 +8,7 @@
 ![Next.js 15](https://img.shields.io/badge/Next.js-15-black)
 ![Tests](https://img.shields.io/badge/domain%20tests-31%20passing-brightgreen)
 
-> **About this repository.** OpsCommerce is a private, full-stack project. This public repository is a **curated showcase**: it contains the complete domain core — it compiles, and its tests run in CI on every push (see the badge) — plus the architecture and data-model documentation and commented highlights from the service layer. The full application (API, frontend, infrastructure) is private. See [LICENSE](LICENSE).
+> **About this repository.** OpsCommerce is a private, full-stack project. This public repository is a **curated showcase**: it contains the operational core of the domain layer — every entity that carries a lifecycle or an invariant (orders, payments, inventory, fulfillment, production, returns, audit log). It compiles, and its tests run in CI on every push (see the badge). Alongside it: the architecture and data-model documentation and commented highlights from the service layer. The full application (API, frontend, infrastructure) is private. See [LICENSE](LICENSE).
 
 ---
 
@@ -88,7 +88,7 @@ More detail: [architecture](docs/architecture.md) · [domain model & state machi
 ## Repository map
 
 ```
-├── src/OpsCommerce.Domain/     ← complete domain core (builds, tested in CI)
+├── src/OpsCommerce.Domain/     ← the domain's operational core (builds, tested in CI)
 │   ├── Common/                 ← StateMachine, base entities, domain exceptions
 │   ├── Orders/  Payments/      ← order lifecycle, deposits, payment guards
 │   ├── Inventory/              ← ATP stock, TTL reservations, transfers
@@ -113,11 +113,11 @@ That is all — the domain has no infrastructure dependencies.
 
 **Backend:** ASP.NET Core (.NET 10), EF Core, SQL Server, ASP.NET Identity + JWT, layered architecture
 **Frontend:** Next.js 15, React 19, Tailwind CSS
-**Infra:** Docker Compose, GitHub Actions CI/CD, nginx reverse proxy, Cloudflare
+**Infra:** Docker Compose (non-root, read-only app containers on segmented networks), GitHub Actions CI/CD, nginx reverse proxy, Cloudflare
 
 ## Screenshots
 
-All screenshots are taken from the live demo. The platform ships with an EN/TR language switcher: the customer-facing surface is fully bilingual, while the internal operations screens below are captured in Turkish — the primary language of the teams they are built for.
+All screenshots are taken from the live demo, against seeded data that spans several months of operations. The customer-facing surface is fully bilingual (EN/TR language switcher); the internal operations screens are English.
 
 | | |
 |---|---|
@@ -159,9 +159,11 @@ A suggested 3-minute tour: put the deposit-enabled product in the cart → check
 
 ## The full platform
 
-This repository is the public, reviewable slice. The complete platform — every screen, the full application and infrastructure layers, production catalogue and CRM management — runs at **https://opscommerce.test.rapidconfigs.com** and covers considerably more than the demo above.
+This repository is the public, reviewable slice — the domain core and the documentation. What it does **not** publish is most of the system: the API layer, the application/service layer with the concurrency-critical stock and payment code, the infrastructure layer, EF Core migrations, the Next.js frontend, and the deployment pipeline.
 
-That codebase is private. If you are evaluating me and want to read the real source or walk through the system with me, write to **mertfurkan.hiz@gmail.com** and I will arrange access or a live walkthrough.
+The private deployment at **https://opscommerce.test.rapidconfigs.com** runs the same codebase as the demo, but without the sandbox restrictions: the full platform-admin surface (tenants, licences, currencies, site settings), delete operations, no write quota, and persistent data instead of a nightly reset.
+
+If you are evaluating me and want to read the real source or walk through the system with me, write to **mertfurkan.hiz@gmail.com** and I will arrange access or a live walkthrough.
 
 ## Limitations & roadmap
 

@@ -1,6 +1,6 @@
 # Code highlights
 
-Commented excerpts from the private service layer — the parts that show *how* the system stays correct under real-world conditions. The complete domain layer is in [`src/`](../src/OpsCommerce.Domain) and runs in CI; these excerpts are read-only context around it.
+Commented excerpts from the private service layer — the parts that show *how* the system stays correct under real-world conditions. The domain entities they operate on are in [`src/`](../src/OpsCommerce.Domain) and run in CI; these excerpts are read-only context around them.
 
 | Highlight | What it demonstrates |
 |---|---|
