@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
-    <!-- FluentAssertions 8.12+ would otherwise write extra files (.agents/) to the repo root on build. -->
+    <!-- FluentAssertions 8.12+ would otherwise write extra files to the repo root on build. -->
     <FluentAssertionsSkill>false</FluentAssertionsSkill>
   </PropertyGroup>
 
